@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Reviews</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        h2 {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 30px;
+        }
+        .review-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .review-card h3 {
+            margin: 0;
+            color: #333;
+        }
+        .review-card p {
+            margin: 6px 0;
+            color: #555;
+        }
+        .review-card .ratings {
+            margin: 10px 0;
+        }
+        .review-card .ratings span {
+            display: inline-block;
+            margin-right: 15px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h2>All Reviews</h2>
+
+    {% if reviews %}
+        {% for review in reviews %}
+            <div class="review-card">
+                <h3>{{ review.professor_name }}</h3>
+                <p><strong>Subject:</strong> {{ review.subject }}</p>
+                <p><strong>Institution:</strong> {{ review.institution }}</p>
+                <div class="ratings">
+                    <span>Teaching: {{ review.teaching_rating }}/5</span>
+                    <span>Knowledge: {{ review.knowledge_rating }}/5</span>
+                </div>
+                {% if review.comment %}
+                    <p><strong>Comment:</strong> {{ review.comment }}</p>
+                {% endif %}
+            </div>
+            <form method="POST" action="{{ url_for('delete_review', id=review.id) }}" style="margin-top:10px;">
+            <button type="submit" style="
+                background:red;
+                color:white;
+                border:none;
+                padding:8px 14px;
+                border-radius:6px;
+                cursor:pointer;">
+                Delete
+            </button>
+        </form>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; color:#888;">No reviews submitted yet.</p>
+    {% endif %}
+
+
+
+    <a class="back-link" href="{{ url_for('home_page') }}">← Back to Home</a>
+</body>
+</html>

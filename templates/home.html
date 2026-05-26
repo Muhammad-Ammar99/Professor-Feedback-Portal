@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top {
+            flex: 1;
+            background: #4CAF50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        /* Bottom white section */
+        .bottom {
+            flex: 1;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        a {
+            text-decoration: none;
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+        }
+        a:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top">
+        Welcome to Students Right Portal
+    </div>
+    
+    <div class="bottom">
+        <a href="{{ url_for('submit_review') }}">Go to Submit Review Page</a>
+        <a href="{{ url_for('view_reviews') }}">Go to Review Page</a>
+    </div>
+</body>
+</html>
